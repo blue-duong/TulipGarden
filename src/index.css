@@ -1,0 +1,901 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family:
+    "SF Pro Display",
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: #fffaf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(255, 242, 224, 0.8), transparent 42%),
+    linear-gradient(180deg, #fff8f1 0%, #fde8e4 28%, #f0c7be 48%, #81916f 100%);
+  overflow-x: hidden;
+}
+
+body::selection {
+  background: rgba(255, 240, 230, 0.9);
+  color: #7d5962;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.accepted-garden .sun-glow {
+  box-shadow:
+    0 0 180px rgba(255, 218, 160, 0.5),
+    0 0 320px rgba(255, 199, 125, 0.34);
+}
+
+.sun-glow {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: min(42vw, 26rem);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, rgba(255, 248, 225, 0.95) 0%, rgba(255, 225, 174, 0.55) 30%, rgba(255, 190, 123, 0.2) 52%, transparent 72%);
+  box-shadow:
+    0 0 120px rgba(255, 218, 160, 0.35),
+    0 0 240px rgba(255, 199, 125, 0.18);
+}
+
+.lens-flare {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 245, 227, 0.75), rgba(255, 223, 191, 0.16) 45%, transparent 72%);
+  filter: blur(3px);
+}
+
+.lens-flare-lg {
+  right: 14%;
+  top: 24%;
+  height: 9rem;
+  width: 9rem;
+}
+
+.lens-flare-sm {
+  left: 19%;
+  top: 18%;
+  height: 4rem;
+  width: 4rem;
+  opacity: 0.74;
+}
+
+.fog {
+  position: absolute;
+  inset-inline: -10%;
+  border-radius: 9999px;
+  filter: blur(38px);
+}
+
+.fog-back {
+  bottom: 20%;
+  height: 12rem;
+  background: radial-gradient(circle at center, rgba(255, 248, 241, 0.34), transparent 70%);
+  animation: floatFog 16s ease-in-out infinite;
+}
+
+.fog-front {
+  bottom: 8%;
+  height: 10rem;
+  background: radial-gradient(circle at center, rgba(255, 246, 242, 0.26), transparent 74%);
+  animation: floatFog 19s ease-in-out infinite reverse;
+}
+
+.birds-layer {
+  position: absolute;
+  right: 18%;
+  top: 19%;
+  display: flex;
+  gap: 1.25rem;
+  opacity: 0.55;
+}
+
+.birds-layer span {
+  position: relative;
+  display: block;
+  width: 1.4rem;
+  height: 0.6rem;
+  border-top: 2px solid rgba(71, 61, 54, 0.68);
+  border-radius: 999px;
+  transform: rotate(-8deg);
+  animation: driftBird 8s ease-in-out infinite;
+}
+
+.birds-layer span::after {
+  content: "";
+  position: absolute;
+  right: -0.65rem;
+  top: -2px;
+  width: 1.05rem;
+  height: 0.5rem;
+  border-top: 2px solid rgba(71, 61, 54, 0.68);
+  border-radius: 999px;
+  transform: rotate(16deg);
+}
+
+.birds-layer span:nth-child(2) {
+  transform: scale(0.8) translateY(0.25rem);
+  animation-delay: 0.8s;
+}
+
+.birds-layer span:nth-child(3) {
+  transform: scale(0.6) translateY(-0.18rem);
+  animation-delay: 1.6s;
+}
+
+.stone-path {
+  width: min(28rem, 72vw);
+  height: 60vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(237, 221, 206, 0.58)),
+    radial-gradient(circle at center, rgba(255, 248, 239, 0.54), rgba(214, 195, 173, 0.44));
+  clip-path: polygon(47% 0, 53% 0, 68% 100%, 32% 100%);
+  border-radius: 45% 45% 22% 22%;
+  filter: blur(0.3px) drop-shadow(0 20px 30px rgba(84, 57, 44, 0.12));
+  opacity: 0.92;
+}
+
+.conure-wrapper,
+.vietnamese-dog-wrapper {
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.conure-shadow {
+  position: absolute;
+  inset: auto auto -0.42rem 0.55rem;
+  width: 4.8rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(93, 71, 54, 0.22), transparent 72%);
+  filter: blur(6px);
+}
+
+.conure {
+  position: relative;
+  width: 5.8rem;
+  height: 4.5rem;
+  filter: drop-shadow(0 10px 16px rgba(67, 45, 37, 0.14));
+}
+
+.conure.dark {
+  --conure-body-top: #6e8f61;
+  --conure-body-mid: #4f6948;
+  --conure-body-bottom: #33463d;
+  --conure-head-top: #5f6356;
+  --conure-head-bottom: #414437;
+  --conure-wing-top: #426d5d;
+  --conure-wing-bottom: #254942;
+  --conure-belly-top: #8c383f;
+  --conure-belly-bottom: #6f262f;
+  --conure-tail-top: #8c333e;
+  --conure-tail-mid: #b85856;
+  --conure-tail-green: #3f6b55;
+  --conure-tail-deep: #1f4347;
+}
+
+.conure.light {
+  --conure-body-top: #a5c28e;
+  --conure-body-mid: #85a96a;
+  --conure-body-bottom: #5c7660;
+  --conure-head-top: #838575;
+  --conure-head-bottom: #666a59;
+  --conure-wing-top: #6a9b83;
+  --conure-wing-bottom: #436f65;
+  --conure-belly-top: #bd6268;
+  --conure-belly-bottom: #9e464f;
+  --conure-tail-top: #b84d56;
+  --conure-tail-mid: #df8270;
+  --conure-tail-green: #67977b;
+  --conure-tail-deep: #38626a;
+}
+
+.conure.default,
+.garden-conure.default,
+.conure {
+  --conure-body-top: #88ad6f;
+  --conure-body-mid: #6f9156;
+  --conure-body-bottom: #476051;
+  --conure-head-top: #6f7060;
+  --conure-head-bottom: #565a4b;
+  --conure-wing-top: #5c8d73;
+  --conure-wing-bottom: #2f5b54;
+  --conure-belly-top: #a44248;
+  --conure-belly-bottom: #8f343e;
+  --conure-tail-top: #a43d46;
+  --conure-tail-mid: #d46e5f;
+  --conure-tail-green: #4e7b63;
+  --conure-tail-deep: #26474d;
+}
+
+.garden-conure.dark {
+  --conure-body-top: #6e8f61;
+  --conure-body-mid: #4f6948;
+  --conure-body-bottom: #33463d;
+  --conure-head-top: #5f6356;
+  --conure-head-bottom: #414437;
+  --conure-wing-top: #426d5d;
+  --conure-wing-bottom: #254942;
+  --conure-belly-top: #8c383f;
+  --conure-belly-bottom: #6f262f;
+  --conure-tail-top: #8c333e;
+  --conure-tail-mid: #b85856;
+  --conure-tail-green: #3f6b55;
+  --conure-tail-deep: #1f4347;
+}
+
+.garden-conure.light {
+  --conure-body-top: #a5c28e;
+  --conure-body-mid: #85a96a;
+  --conure-body-bottom: #5c7660;
+  --conure-head-top: #838575;
+  --conure-head-bottom: #666a59;
+  --conure-wing-top: #6a9b83;
+  --conure-wing-bottom: #436f65;
+  --conure-belly-top: #bd6268;
+  --conure-belly-bottom: #9e464f;
+  --conure-tail-top: #b84d56;
+  --conure-tail-mid: #df8270;
+  --conure-tail-green: #67977b;
+  --conure-tail-deep: #38626a;
+}
+
+.conure-body {
+  position: absolute;
+  left: 1.95rem;
+  top: 1.35rem;
+  width: 2.2rem;
+  height: 1.8rem;
+  border-radius: 56% 56% 46% 46%;
+  background: linear-gradient(180deg, var(--conure-body-top) 0%, var(--conure-body-mid) 48%, var(--conure-body-bottom) 100%);
+}
+
+.conure-chest {
+  position: absolute;
+  left: 2.52rem;
+  top: 1.55rem;
+  width: 1.36rem;
+  height: 1.26rem;
+  border-radius: 52% 52% 46% 46%;
+  background: linear-gradient(180deg, #d5d5cd 0%, #c0c3bc 100%);
+  opacity: 0.95;
+}
+
+.conure-belly {
+  position: absolute;
+  left: 2.72rem;
+  top: 2.28rem;
+  width: 1.2rem;
+  height: 0.7rem;
+  border-radius: 50% 50% 56% 56%;
+  background: linear-gradient(180deg, var(--conure-belly-top) 0%, var(--conure-belly-bottom) 100%);
+  opacity: 0.92;
+}
+
+.conure-head {
+  position: absolute;
+  left: 3.7rem;
+  top: 0.8rem;
+  width: 1.22rem;
+  height: 1.22rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--conure-head-top) 0%, var(--conure-head-bottom) 100%);
+  z-index: 4;
+}
+
+.conure-wing {
+  position: absolute;
+  top: 1.1rem;
+  transform-origin: right center;
+  --wing-rest: -18deg;
+  --wing-lift: -12deg;
+  transform: rotate(var(--wing-rest));
+  animation: wingBeat 6.8s ease-in-out infinite;
+}
+
+.conure-wing-far {
+  left: 1.4rem;
+  width: 2rem;
+  height: 1.76rem;
+  border-radius: 90% 18% 82% 28%;
+  background: linear-gradient(180deg, var(--conure-wing-top) 0%, color-mix(in srgb, var(--conure-wing-bottom) 88%, black) 100%);
+  --wing-rest: -34deg;
+  --wing-lift: -26deg;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.conure-wing-near {
+  left: 2rem;
+  width: 2.18rem;
+  height: 1.92rem;
+  border-radius: 92% 14% 86% 22%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--conure-wing-top) 88%, white) 0%, var(--conure-wing-bottom) 100%);
+  --wing-rest: -18deg;
+  --wing-lift: -10deg;
+  z-index: 3;
+}
+
+.conure-tail {
+  position: absolute;
+  transform-origin: right center;
+}
+
+.conure-tail-base {
+  left: 0.7rem;
+  top: 2.12rem;
+  width: 2.5rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--conure-tail-top) 0%, var(--conure-tail-mid) 30%, var(--conure-tail-green) 72%, var(--conure-tail-deep) 100%);
+  transform: rotate(28deg);
+  z-index: 0;
+}
+
+.conure-tail-tip {
+  left: 0.36rem;
+  top: 2.5rem;
+  width: 2.2rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--conure-tail-mid) 90%, white) 0%, var(--conure-tail-green) 70%, var(--conure-tail-deep) 100%);
+  transform: rotate(36deg);
+  opacity: 0.95;
+  z-index: 0;
+}
+
+.conure-face-ring {
+  position: absolute;
+  left: 4.05rem;
+  top: 1.05rem;
+  width: 0.72rem;
+  height: 0.58rem;
+  border-radius: 50%;
+  background: rgba(244, 241, 230, 0.96);
+  z-index: 5;
+}
+
+.conure-eye {
+  position: absolute;
+  left: 4.34rem;
+  top: 1.23rem;
+  width: 0.12rem;
+  height: 0.12rem;
+  border-radius: 50%;
+  background: #1a1b18;
+  box-shadow: 0 0 0 0.06rem rgba(255, 255, 255, 0.25);
+  z-index: 6;
+}
+
+.conure-beak {
+  position: absolute;
+  left: 4.68rem;
+  z-index: 6;
+}
+
+.conure-beak-upper {
+  top: 1.18rem;
+  width: 0.46rem;
+  height: 0.32rem;
+  background: linear-gradient(180deg, #eee7dd 0%, #d8cfc4 100%);
+  clip-path: polygon(0 42%, 100% 0, 96% 100%, 18% 78%);
+}
+
+.conure-beak-lower {
+  top: 1.38rem;
+  width: 0.36rem;
+  height: 0.22rem;
+  background: linear-gradient(180deg, #d8cfc4 0%, #c5baad 100%);
+  clip-path: polygon(0 24%, 100% 0, 86% 100%, 16% 88%);
+}
+
+.conure-feet {
+  position: absolute;
+  left: 2.86rem;
+  top: 3rem;
+  width: 0.64rem;
+  height: 0.44rem;
+  border-bottom: 0.08rem solid rgba(121, 89, 77, 0.9);
+  border-left: 0.08rem solid transparent;
+  border-right: 0.08rem solid transparent;
+  opacity: 0.72;
+  z-index: 2;
+}
+
+.garden-conure-wrapper {
+  position: absolute;
+  z-index: 7;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.garden-conure-shadow {
+  position: absolute;
+  left: 0.3rem;
+  bottom: -0.25rem;
+  width: 3.2rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(72, 57, 43, 0.22), transparent 72%);
+  filter: blur(5px);
+}
+
+.garden-conure {
+  position: relative;
+  width: 3.7rem;
+  height: 2.9rem;
+  filter: drop-shadow(0 8px 12px rgba(67, 45, 37, 0.12));
+}
+
+.garden-conure-body {
+  position: absolute;
+  left: 1.05rem;
+  top: 0.95rem;
+  width: 1.5rem;
+  height: 1.15rem;
+  border-radius: 56% 56% 48% 48%;
+  background: linear-gradient(180deg, var(--conure-body-top) 0%, var(--conure-body-mid) 50%, var(--conure-body-bottom) 100%);
+}
+
+.garden-conure-wing {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  width: 1.32rem;
+  height: 1rem;
+  border-radius: 86% 20% 82% 28%;
+  background: linear-gradient(180deg, var(--conure-wing-top) 0%, var(--conure-wing-bottom) 100%);
+  transform: rotate(-16deg);
+}
+
+.garden-conure-chest {
+  position: absolute;
+  left: 1.66rem;
+  top: 1.08rem;
+  width: 0.82rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #d8d7cf 0%, #bfc2bb 100%);
+}
+
+.garden-conure-belly {
+  position: absolute;
+  left: 1.72rem;
+  top: 1.64rem;
+  width: 0.78rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--conure-belly-top) 0%, var(--conure-belly-bottom) 100%);
+}
+
+.garden-conure-head {
+  position: absolute;
+  left: 2.38rem;
+  top: 0.56rem;
+  width: 0.88rem;
+  height: 0.88rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--conure-head-top) 0%, var(--conure-head-bottom) 100%);
+}
+
+.garden-conure-face-ring {
+  position: absolute;
+  left: 2.64rem;
+  top: 0.74rem;
+  width: 0.42rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: rgba(244, 241, 230, 0.96);
+  z-index: 2;
+}
+
+.garden-conure-eye {
+  position: absolute;
+  left: 2.82rem;
+  top: 0.84rem;
+  width: 0.08rem;
+  height: 0.08rem;
+  border-radius: 50%;
+  background: #171815;
+  z-index: 3;
+}
+
+.garden-conure-beak {
+  position: absolute;
+  left: 3.02rem;
+  top: 0.86rem;
+  width: 0.28rem;
+  height: 0.22rem;
+  clip-path: polygon(0 44%, 100% 0, 92% 100%, 16% 82%);
+  background: linear-gradient(180deg, #eee7dd 0%, #d1c5b9 100%);
+  z-index: 3;
+}
+
+.garden-conure-tail {
+  position: absolute;
+  left: 0.05rem;
+  top: 1.46rem;
+  width: 1.75rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--conure-tail-top) 0%, var(--conure-tail-mid) 28%, var(--conure-tail-green) 70%, var(--conure-tail-deep) 100%);
+  transform: rotate(22deg);
+}
+
+.garden-conure-leg {
+  position: absolute;
+  top: 1.98rem;
+  width: 0.12rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  background: rgba(121, 89, 77, 0.94);
+  transform-origin: top center;
+  animation: conureWalk 1.1s ease-in-out infinite;
+}
+
+.garden-conure-leg-front {
+  left: 1.76rem;
+}
+
+.garden-conure-leg-back {
+  left: 2.04rem;
+  animation-delay: 0.55s;
+}
+
+.dog-shadow {
+  position: absolute;
+  left: 0.3rem;
+  bottom: -0.45rem;
+  width: 6.3rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(92, 69, 49, 0.24), transparent 72%);
+  filter: blur(8px);
+}
+
+.vietnamese-dog {
+  position: relative;
+  width: 7rem;
+  height: 4.6rem;
+  filter: drop-shadow(0 10px 16px rgba(67, 45, 37, 0.13));
+}
+
+.dog-hip {
+  position: absolute;
+  left: 0.92rem;
+  top: 1.92rem;
+  width: 2rem;
+  height: 1.46rem;
+  border-radius: 50% 42% 42% 48%;
+  background: linear-gradient(180deg, #d5ad5b 0%, #c28f3c 100%);
+}
+
+.dog-body {
+  position: absolute;
+  left: 1.38rem;
+  top: 1.68rem;
+  width: 3.74rem;
+  height: 1.74rem;
+  border-radius: 48% 46% 38% 42%;
+  background: linear-gradient(180deg, #dfb868 0%, #cc9947 60%, #b57a2f 100%);
+}
+
+.dog-chest {
+  position: absolute;
+  left: 4.3rem;
+  top: 1.76rem;
+  width: 1.1rem;
+  height: 1.46rem;
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(180deg, #e5bf72 0%, #ca9444 100%);
+  transform: rotate(4deg);
+}
+
+.dog-head {
+  position: absolute;
+  left: 4.88rem;
+  top: 0.96rem;
+  width: 1.62rem;
+  height: 1.34rem;
+  border-radius: 52% 52% 46% 40%;
+  background: linear-gradient(180deg, #e3bd6f 0%, #ca8d36 100%);
+}
+
+.dog-ear {
+  position: absolute;
+  width: 0.56rem;
+  height: 0.92rem;
+  background: linear-gradient(180deg, #8b5a2b 0%, #71461f 100%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.dog-ear-front {
+  left: 5.68rem;
+  top: 0.48rem;
+}
+
+.dog-ear-back {
+  left: 5.18rem;
+  top: 0.6rem;
+  opacity: 0.86;
+}
+
+.dog-muzzle {
+  position: absolute;
+  left: 6.02rem;
+  top: 1.3rem;
+  width: 0.7rem;
+  height: 0.44rem;
+  border-radius: 0 48% 44% 0;
+  background: linear-gradient(180deg, #f0d5ab 0%, #ddb98c 100%);
+}
+
+.dog-nose {
+  position: absolute;
+  left: 6.56rem;
+  top: 1.4rem;
+  width: 0.16rem;
+  height: 0.12rem;
+  border-radius: 999px;
+  background: #3e2a1c;
+}
+
+.dog-tail {
+  position: absolute;
+  left: 0.36rem;
+  top: 1.26rem;
+  width: 1.38rem;
+  height: 0.44rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cf9646 0%, #a96d25 100%);
+  transform: rotate(-42deg);
+  transform-origin: right center;
+  animation: wagTail 2.8s ease-in-out infinite;
+}
+
+.dog-leg {
+  position: absolute;
+  top: 2.92rem;
+  width: 0.36rem;
+  height: 1.34rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #bb863c 0%, #875822 100%);
+  transform-origin: top center;
+}
+
+.dog-leg-front {
+  left: 4.96rem;
+  animation: dogStand 3.2s ease-in-out infinite;
+}
+
+.dog-leg-front-back {
+  left: 4.46rem;
+  height: 1.24rem;
+  opacity: 0.7;
+  animation: dogStand 3.2s ease-in-out infinite 0.18s;
+}
+
+.dog-leg-mid {
+  left: 2.98rem;
+  animation: dogStand 3.2s ease-in-out infinite 0.3s;
+}
+
+.dog-leg-back {
+  left: 1.7rem;
+  height: 1.24rem;
+  opacity: 0.78;
+  animation: dogStand 3.2s ease-in-out infinite 0.48s;
+}
+
+.dog-looking-left {
+  transform: scaleX(-1);
+}
+
+.tulip-stem {
+  position: absolute;
+  bottom: 0;
+  height: 5rem;
+  width: 0.28rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #73915f 0%, #416137 100%);
+}
+
+.tulip-leaf {
+  position: absolute;
+  bottom: 0.9rem;
+  height: 2.1rem;
+  width: 1rem;
+  background: linear-gradient(180deg, rgba(160, 195, 144, 0.96), rgba(70, 112, 62, 0.95));
+  border-radius: 100% 0 100% 0;
+  opacity: 0.92;
+}
+
+.tulip-leaf-left {
+  right: 48%;
+  transform: rotate(-38deg);
+}
+
+.tulip-leaf-right {
+  left: 48%;
+  transform: scaleX(-1) rotate(-38deg);
+}
+
+.tulip-bloom {
+  position: relative;
+  margin-bottom: 4.5rem;
+  display: block;
+  height: 2.6rem;
+  width: 2.5rem;
+  transform-origin: center bottom;
+}
+
+.tulip-bloom.white .petal {
+  background: linear-gradient(180deg, #fffefa 0%, #fff1f5 72%, #f2dbe2 100%);
+}
+
+.tulip-bloom.pink .petal {
+  background: linear-gradient(180deg, #ffe9ef 0%, #ffd7df 60%, #f2bfc9 100%);
+}
+
+.petal {
+  position: absolute;
+  bottom: 0;
+  height: 2.55rem;
+  width: 1.18rem;
+  border-radius: 100% 100% 40% 40%;
+  box-shadow: inset 0 -6px 8px rgba(186, 134, 152, 0.12);
+}
+
+.petal-left {
+  left: 0.18rem;
+  transform: rotate(-23deg);
+}
+
+.petal-center {
+  left: 50%;
+  width: 1.22rem;
+  transform: translateX(-50%);
+}
+
+.petal-right {
+  right: 0.18rem;
+  transform: rotate(23deg);
+}
+
+.floating-petal,
+.confetti-piece {
+  position: absolute;
+  border-radius: 60% 40% 70% 40%;
+  background: linear-gradient(180deg, rgba(255, 247, 250, 0.95), rgba(255, 209, 222, 0.92));
+  box-shadow: 0 6px 16px rgba(137, 78, 87, 0.08);
+  will-change: transform, opacity;
+}
+
+.bloom-petal {
+  background: linear-gradient(180deg, rgba(255, 242, 246, 0.98), rgba(255, 214, 220, 0.96));
+}
+
+.confetti-piece {
+  top: -5vh;
+  width: 0.66rem;
+  height: 1.2rem;
+  border-radius: 0.9rem;
+}
+
+@keyframes floatFog {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes driftBird {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -6px, 0);
+  }
+}
+
+@keyframes wagTail {
+  0%,
+  100% {
+    transform: rotate(-42deg);
+  }
+  50% {
+    transform: rotate(-26deg);
+  }
+}
+
+@keyframes wingBeat {
+  0%,
+  100% {
+    transform: rotate(var(--wing-rest)) translateY(0);
+  }
+  50% {
+    transform: rotate(var(--wing-lift)) translateY(-0.08rem);
+  }
+}
+
+@keyframes conureWalk {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes dogStand {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(0.02rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .sun-glow {
+    top: 14%;
+    width: 70vw;
+  }
+
+  .lens-flare-lg {
+    right: 8%;
+    top: 22%;
+    height: 6rem;
+    width: 6rem;
+  }
+
+  .birds-layer {
+    right: 10%;
+    top: 17%;
+    transform: scale(0.86);
+  }
+
+  .stone-path {
+    width: 84vw;
+    height: 48vh;
+  }
+
+  .conure-wrapper {
+    transform: scale(0.82);
+  }
+
+  .garden-conure-wrapper {
+    transform: scale(0.82);
+  }
+
+  .vietnamese-dog-wrapper {
+    transform: scale(0.78);
+  }
+}
